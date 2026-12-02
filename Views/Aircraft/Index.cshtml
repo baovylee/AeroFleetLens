@@ -1,0 +1,38 @@
+<!-- let Razor know the data that View will receive from Controller -->
+@model List<AeroFleetLens.Models.Aircraft>
+
+@{
+    ViewData["Title"] = "Aircraft Explorer";
+}
+
+<h1>Aircraft Explorer</h1>
+
+<p>Explore aircraft fleet information</p>
+
+<!-- Display total number of aircraft-->
+
+<table class="table table-stripped">
+    <thread>
+        <tr>
+            <th>Registration</th>
+            <th>Model</th>
+            <th>Manufacturer</th>
+            <th>Year</th>
+            <th>Age</th>
+        </tr>
+    </thread>
+    
+    <tbody>
+    @foreach (var aircraft in Model)
+    {
+        <tr>
+            <td>@aircraft.Registration</td>
+            <td>@aircraft.Model</td>
+            <td>@aircraft.Manufacturer</td>
+            <td>@aircraft.ManufacturingYear</td>
+            <td>@aircraft.Age</td>
+            
+        </tr>
+    }
+    </tbody>
+</table>
