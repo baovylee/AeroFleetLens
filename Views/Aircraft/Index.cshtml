@@ -1,4 +1,3 @@
-<!-- let Razor know the data that View will receive from Controller -->
 @model List<AeroFleetLens.Models.Aircraft>
 
 @{
@@ -10,7 +9,7 @@
 <p>Explore aircraft fleet information</p>
 
 <!-- Display total number of aircraft-->
-<p>Total Aircraft: @Model.Count</p>
+<p>Matching Aircraft: @Model.Count</p>
 
 <form asp-controller="Aircraft"
       asp-action="Index"
@@ -19,14 +18,33 @@
     
     <input type="text"
            name="search"
+           value="@ViewBag.CurrentSearch"
            placeholder="Search registration or model..."
-           class="form-control" />
+           class="form-control mb-2" />
     
-    <button type="submit"
-            class="btn- btn-primary mt-2">
-        Search
+    <select name="manufacturer"
+            class="form-select mb-2">
+        
+        <option value="">All manufacturers</option>
+        
+        @foreach (string manufacturer in ViewBag.Manufacturers)
+        {
+            <option value="@manufacturer"
+                    selected="@(manufacturer == ViewBag.CurrentManufacturer)">
+                @manufacturer
+            </option>
+        }
+    </select>
+    
+    <button type="submit" class="btn btn-primary">
+        Apply Filters
     </button>
     
+    <a asp-controller="Aircraft"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Reset
+    </a>
 </form>
 
 <table class="table table-striped">

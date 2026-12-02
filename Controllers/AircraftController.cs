@@ -14,7 +14,9 @@ public class AircraftController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index(string? search)
+    public async Task<IActionResult> Index(
+        string? search,
+        string? manufacturer)
     {
         // create an IEqueryable using AsQueryable()
         var query = _context.Aircrafts.AsQueryable();
@@ -25,6 +27,24 @@ public class AircraftController : Controller
                 a.Registration.Contains(search) ||
                 a.Model.Contains(search));
         }
+        
+        // check if manufacturer is not null or white space
+        if (!string.IsNullOrWhiteSpace(manufacturer))
+        {
+            query = query.Where(a => a.Manufacturer == manufacturer);
+        }
+        
+        // Retrieve all unique manufacturers from the database using Select(), Distinct(), OrderBy() and ToListAsync()
+        var manufacturers = await _context.Aircrafts
+            .Select(a => a.Manufacturer)
+            .Distinct()
+            .OrderBy(m => m)
+            .ToListAsync();
+        
+        // Pass manufacturers using ViewBag
+        ViewBag.Manufacturers = manufacturers;
+        ViewBag.CurrentSearch = search;
+        ViewBag.CurrentManufacturer = manufacturer;
         
         // execute the query using ToListAsync()
         var queryResult = await query.AsNoTracking().ToListAsync();
