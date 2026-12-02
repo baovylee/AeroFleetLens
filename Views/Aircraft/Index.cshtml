@@ -12,6 +12,23 @@
 <!-- Display total number of aircraft-->
 <p>Total Aircraft: @Model.Count</p>
 
+<form asp-controller="Aircraft"
+      asp-action="Index"
+      method="get"
+      class="mb-3">
+    
+    <input type="text"
+           name="search"
+           placeholder="Search registration or model..."
+           class="form-control" />
+    
+    <button type="submit"
+            class="btn- btn-primary mt-2">
+        Search
+    </button>
+    
+</form>
+
 <table class="table table-striped">
     <thead>
         <tr>

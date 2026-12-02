@@ -14,10 +14,23 @@ public class AircraftController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search)
     {
-        var aircraftList = await _context.Aircrafts.ToListAsync();
-        return View(aircraftList);
+        // create an IEqueryable using AsQueryable()
+        var query = _context.Aircrafts.AsQueryable();
+        // check if search is not null or whitespace
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(a =>
+                a.Registration.Contains(search) ||
+                a.Model.Contains(search));
+        }
+        
+        // execute the query using ToListAsync()
+        var queryResult = await query.AsNoTracking().ToListAsync();
+        
+        // pass aircraft list to the View
+        return View(queryResult);
     }
 
     public async Task<IActionResult> Details(int id)
