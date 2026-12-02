@@ -1,0 +1,27 @@
+@model AeroFleetLens.Models.Aircraft
+
+@{
+    ViewData["Title"] = "Aircraft Details";
+}
+
+<h1>Aircraft Details</h1>
+
+<h2>@Model.Registration</h2>
+
+<img src="@Model.ImageUrl" alt="@Model.Model"
+     class="img-fluid rounded"
+     style="max-width: 500px;" />
+
+<p>Aircraft Model: @Model.Model</p>
+<p>Manufacturer: @Model.Manufacturer</p>
+<p>Manufacturing Year: @Model.ManufacturingYear</p>
+<p>Age: @Model.Age</p>
+<p>Serial Number: @Model.SerialNumber</p>
+<p>Delivery Date: @Model.DeliveryDate.ToString("yyyy-MM-dd")</p>
+
+<!-- Add a link back to Aircraft Explorer-->
+<a asp-controller="Aircraft"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Aircraft Explorer
+</a>
