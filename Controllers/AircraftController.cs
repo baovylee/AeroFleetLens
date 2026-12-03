@@ -16,7 +16,8 @@ public class AircraftController : Controller
 
     public async Task<IActionResult> Index(
         string? search,
-        string? manufacturer)
+        string? manufacturer,
+        string? sortBy)
     {
         // create an IEqueryable using AsQueryable()
         var query = _context.Aircrafts.AsQueryable();
@@ -34,6 +35,19 @@ public class AircraftController : Controller
             query = query.Where(a => a.Manufacturer == manufacturer);
         }
         
+        // Apply sorting
+        query = sortBy switch
+        {
+            // Registration descending
+            "registration_desc" => query.OrderByDescending(a => a.Registration),
+            // Newest aircraft first
+            "newest" => query.OrderByDescending(a => a.ManufacturingYear).ThenBy(a => a.Registration),
+            // Oldest aircraft first
+            "oldest" => query.OrderBy(a => a.ManufacturingYear).ThenBy(a => a.Registration),
+            // Default registration ascending
+            _ => query.OrderBy(a => a.Registration)
+        };
+        
         // Retrieve all unique manufacturers from the database using Select(), Distinct(), OrderBy() and ToListAsync()
         var manufacturers = await _context.Aircrafts
             .Select(a => a.Manufacturer)
@@ -45,6 +59,7 @@ public class AircraftController : Controller
         ViewBag.Manufacturers = manufacturers;
         ViewBag.CurrentSearch = search;
         ViewBag.CurrentManufacturer = manufacturer;
+        ViewBag.CurrentSort = sortBy ?? "registration_asc";
         
         // execute the query using ToListAsync()
         var queryResult = await query.AsNoTracking().ToListAsync();

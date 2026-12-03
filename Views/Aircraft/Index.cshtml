@@ -36,6 +36,30 @@
         }
     </select>
     
+    <select name="sortBy" class="form-select mb-2">
+        
+        <option value="registration_asc"
+                selected="@(ViewBag.CurrentSort == "registration_asc")">
+            Registration (A-Z)
+        </option>
+
+        <option value="registration_desc"
+                selected="@(ViewBag.CurrentSort == "registration_desc")">
+            Registration (Z-A)
+        </option>
+
+        <option value="newest"
+                selected="@(ViewBag.CurrentSort == "newest")">
+            Newest Aircraft
+        </option>
+        
+        <option value="oldest"
+                selected="@(ViewBag.CurrentSort == "oldest")">
+            Oldest Aircraft
+        </option>
+
+    </select>
+    
     <button type="submit" class="btn btn-primary">
         Apply Filters
     </button>
