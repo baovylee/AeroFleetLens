@@ -1,0 +1,11 @@
+Registration,Model,Manufacturer,ManufacturingYear,SerialNumber,DeliveryDate,ImageUrl
+DEMO-011,CRJ-900,Bombardier,2014,SN-011,2015-03-20,/images/crj900.jpg
+DEMO-012,Dash 8-400,De Havilland Canada,2016,SN-012,2016-08-15,/images/q400.jpg
+DEMO-013,CRJ-200,Bombardier,2005,SN-013,2006-02-10,/images/crj200.jpg
+DEMO-014,CRJ-900,Bombardier,2018,SN-014,2019-01-12,/images/crj900.jpg
+DEMO-015,Dash 8-400,De Havilland Canada,2012,SN-015,2013-06-21,/images/q400.jpg
+DEMO-016,Embraer 175,Embraer,2017,SN-016,2018-04-10,/images/e175.jpg
+DEMO-017,Embraer 175,Embraer,2020,SN-017,2021-02-18,/images/e175.jpg
+DEMO-018,CRJ-900,Bombardier,2015,SN-018,2016-05-25,/images/crj900.jpg
+DEMO-019,Dash 8-400,De Havilland Canada,2010,SN-019,2011-09-14,/images/q400.jpg
+DEMO-020,CRJ-200,Bombardier,2008,SN-020,2009-07-30,/images/crj200.jpg
