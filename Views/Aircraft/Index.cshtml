@@ -9,7 +9,7 @@
 <p>Explore aircraft fleet information</p>
 
 <!-- Display total number of aircraft-->
-<p>Matching Aircraft: @Model.Count</p>
+<p>Showing @Model.Count of @ViewBag.TotalAircraft aircraft</p>
 
 <form asp-controller="Aircraft"
       asp-action="Index"
@@ -71,8 +71,24 @@
     </a>
 </form>
 
-<table class="table table-striped">
-    <thead>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        <h5>No aircraft found.</h5>
+        
+        <p>Try adjusting your search or filters.</p>
+        
+        <a asp-controller="Aircraft"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+            Clear Filters
+        </a>
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
         <tr>
             <th>Registration</th>
             <th>Model</th>
@@ -81,28 +97,29 @@
             <th>Age</th>
             <th>Action</th>
         </tr>
-    </thead>
+        </thead>
     
-    <tbody>
-    @foreach (var aircraft in Model)
-    {
-        <tr>
-            <td>@aircraft.Registration</td>
-            <td>@aircraft.Model</td>
-            <td>@aircraft.Manufacturer</td>
-            <td>@aircraft.ManufacturingYear</td>
-            <td>@aircraft.Age</td>
+        <tbody>
+        @foreach (var aircraft in Model)
+        {
+            <tr>
+                <td>@aircraft.Registration</td>
+                <td>@aircraft.Model</td>
+                <td>@aircraft.Manufacturer</td>
+                <td>@aircraft.ManufacturingYear</td>
+                <td>@aircraft.Age</td>
             
-            <td>
-                <a asp-controller="Aircraft"
-                   asp-action="Details"
-                   asp-route-id="@aircraft.Id"
-                   class="btn btn-outline-primary">
-                    View Details
-                </a>
-            </td>
+                <td>
+                    <a asp-controller="Aircraft"
+                       asp-action="Details"
+                       asp-route-id="@aircraft.Id"
+                       class="btn btn-outline-primary">
+                        View Details
+                    </a>
+                </td>
             
-        </tr>
-    }
-    </tbody>
-</table>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

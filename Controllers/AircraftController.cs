@@ -19,20 +19,40 @@ public class AircraftController : Controller
         string? manufacturer,
         string? sortBy)
     {
-        // create an IEqueryable using AsQueryable()
+        // Normalize user input
+        search = search?.Trim();
+        
+        // Trim manufacturer
+        manufacturer = manufacturer?.Trim();
+        
+        // create an IQueryable using AsQueryable()
         var query = _context.Aircrafts.AsQueryable();
+        
         // check if search is not null or whitespace
         if (!string.IsNullOrWhiteSpace(search))
         {
+            string keyword = search.ToLowerInvariant();
+            
             query = query.Where(a =>
-                a.Registration.Contains(search) ||
-                a.Model.Contains(search));
+                a.Registration.ToLower().Contains(keyword) ||
+                a.Model.ToLower().Contains(keyword));
         }
         
         // check if manufacturer is not null or white space
         if (!string.IsNullOrWhiteSpace(manufacturer))
         {
             query = query.Where(a => a.Manufacturer == manufacturer);
+        }
+        
+        // Validate sorting parameter
+        if (sortBy is not (
+            "registration_asc" or
+            "registration_desc" or
+            "newest" or
+            "oldest"))
+        {
+            // Assign default sorting values
+            sortBy = "registration_asc";
         }
         
         // Apply sorting
@@ -55,11 +75,17 @@ public class AircraftController : Controller
             .OrderBy(m => m)
             .ToListAsync();
         
+        // NEW: Count all aircraft in the database
+        var totalAircraft = await _context.Aircrafts.CountAsync();
+        
         // Pass manufacturers using ViewBag
         ViewBag.Manufacturers = manufacturers;
         ViewBag.CurrentSearch = search;
         ViewBag.CurrentManufacturer = manufacturer;
-        ViewBag.CurrentSort = sortBy ?? "registration_asc";
+        ViewBag.CurrentSort = sortBy;
+        
+        // Pass total aircraft count to the View
+        ViewBag.TotalAircraft = totalAircraft;
         
         // execute the query using ToListAsync()
         var queryResult = await query.AsNoTracking().ToListAsync();
@@ -72,6 +98,7 @@ public class AircraftController : Controller
     {
         // find aircraft by id using FindAsync()
         var aircraft = await _context.Aircrafts.FindAsync(id);
+        
         // check if aircraft is null
         if (aircraft == null)
         {
