@@ -77,27 +77,25 @@ public class AircraftController : Controller
         
         // NEW: Count all aircraft in the database
         var totalAircraft = await _context.Aircrafts.CountAsync();
+        var aircraftList = await query.AsNoTracking().ToListAsync();
         
         // Pass manufacturers using ViewBag
         ViewBag.Manufacturers = manufacturers;
         ViewBag.CurrentSearch = search;
         ViewBag.CurrentManufacturer = manufacturer;
         ViewBag.CurrentSort = sortBy;
-        
         // Pass total aircraft count to the View
         ViewBag.TotalAircraft = totalAircraft;
-        
-        // execute the query using ToListAsync()
-        var queryResult = await query.AsNoTracking().ToListAsync();
+        ViewBag.TotalManufacturers= manufacturers.Count;
         
         // pass aircraft list to the View
-        return View(queryResult);
+        return View(aircraftList);
     }
 
     public async Task<IActionResult> Details(int id)
     {
         // find aircraft by id using FindAsync()
-        var aircraft = await _context.Aircrafts.FindAsync(id);
+        var aircraft = await _context.Aircrafts.AsNoTracking().FirstOrDefaultAsync(a => a.Id == id);
         
         // check if aircraft is null
         if (aircraft == null)

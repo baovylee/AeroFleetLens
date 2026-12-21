@@ -4,122 +4,267 @@
     ViewData["Title"] = "Aircraft Explorer";
 }
 
-<h1>Aircraft Explorer</h1>
+<div class="page-header">
+    <div class="page-eyebrow">
+        Fleet Management / Explorer
+    </div>
 
-<p>Explore aircraft fleet information</p>
+    <h1>Aircraft Explorer</h1>
 
-<!-- Display total number of aircraft-->
-<p>Showing @Model.Count of @ViewBag.TotalAircraft aircraft</p>
+    <p>
+        Explore and manage aircraft fleet information.
+    </p>
+</div>
 
-<form asp-controller="Aircraft"
-      asp-action="Index"
-      method="get"
-      class="mb-3">
-    
-    <input type="text"
-           name="search"
-           value="@ViewBag.CurrentSearch"
-           placeholder="Search registration or model..."
-           class="form-control mb-2" />
-    
-    <select name="manufacturer"
-            class="form-select mb-2">
-        
-        <option value="">All manufacturers</option>
-        
-        @foreach (string manufacturer in ViewBag.Manufacturers)
-        {
-            <option value="@manufacturer"
-                    selected="@(manufacturer == ViewBag.CurrentManufacturer)">
-                @manufacturer
-            </option>
-        }
-    </select>
-    
-    <select name="sortBy" class="form-select mb-2">
-        
-        <option value="registration_asc"
-                selected="@(ViewBag.CurrentSort == "registration_asc")">
-            Registration (A-Z)
-        </option>
+<div class="row g-3 mb-4">
 
-        <option value="registration_desc"
-                selected="@(ViewBag.CurrentSort == "registration_desc")">
-            Registration (Z-A)
-        </option>
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Aircraft</div>
 
-        <option value="newest"
-                selected="@(ViewBag.CurrentSort == "newest")">
-            Newest Aircraft
-        </option>
-        
-        <option value="oldest"
-                selected="@(ViewBag.CurrentSort == "oldest")">
-            Oldest Aircraft
-        </option>
+            <div class="stat-value">
+                @ViewBag.TotalAircraft
+            </div>
 
-    </select>
-    
-    <button type="submit" class="btn btn-primary">
-        Apply Filters
-    </button>
-    
-    <a asp-controller="Aircraft"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Reset
-    </a>
-</form>
+            <div class="stat-description">
+                Aircraft in database
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Manufacturers</div>
+
+            <div class="stat-value">
+                @ViewBag.TotalManufacturers
+            </div>
+
+            <div class="stat-description">
+                Aircraft manufacturers
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Matching Aircraft</div>
+
+            <div class="stat-value">
+                @Model.Count
+            </div>
+
+            <div class="stat-description">
+                Current search results
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="filter-panel mb-4">
+
+    <form asp-controller="Aircraft"
+          asp-action="Index"
+          method="get">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-12 col-lg-4">
+
+                <label class="form-label" for="search">
+                    Search Aircraft
+                </label>
+
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="@ViewBag.CurrentSearch"
+                       placeholder="Registration or model..."
+                       class="form-control" />
+
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+
+                <label class="form-label" for="manufacturer">
+                    Manufacturer
+                </label>
+
+                <select id="manufacturer"
+                        name="manufacturer"
+                        class="form-select">
+
+                    <option value="">
+                        All Manufacturers
+                    </option>
+
+                    @foreach (string manufacturer in ViewBag.Manufacturers)
+                    {
+                        <option value="@manufacturer"
+                                selected="@(manufacturer == ViewBag.CurrentManufacturer)">
+                            @manufacturer
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+
+                <label class="form-label" for="sortBy">
+                    Sort By
+                </label>
+
+                <select id="sortBy"
+                        name="sortBy"
+                        class="form-select">
+
+                    <option value="registration_asc"
+                            selected="@(ViewBag.CurrentSort == "registration_asc")">
+                        Registration (A-Z)
+                    </option>
+
+                    <option value="registration_desc"
+                            selected="@(ViewBag.CurrentSort == "registration_desc")">
+                        Registration (Z-A)
+                    </option>
+
+                    <option value="newest"
+                            selected="@(ViewBag.CurrentSort == "newest")">
+                        Newest Aircraft
+                    </option>
+
+                    <option value="oldest"
+                            selected="@(ViewBag.CurrentSort == "oldest")">
+                        Oldest Aircraft
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-lg-2">
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary flex-fill">
+                        Apply
+                    </button>
+
+                    <a asp-controller="Aircraft"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="results-summary mb-3">
+    Showing <strong>@Model.Count</strong>
+    of <strong>@ViewBag.TotalAircraft</strong> aircraft
+</div>
 
 @if (Model.Count == 0)
 {
-    <div class="alert alert-info">
-        <h5>No aircraft found.</h5>
-        
-        <p>Try adjusting your search or filters.</p>
-        
+    <div class="empty-state">
+
+        <h4>No aircraft found</h4>
+
+        <p>
+            Try adjusting your search or filters.
+        </p>
+
         <a asp-controller="Aircraft"
            asp-action="Index"
-           class="btn btn-outline-primary">
+           class="btn btn-primary">
             Clear Filters
         </a>
+
     </div>
 }
 else
 {
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>Registration</th>
-            <th>Model</th>
-            <th>Manufacturer</th>
-            <th>Year</th>
-            <th>Age</th>
-            <th>Action</th>
-        </tr>
-        </thead>
-    
-        <tbody>
-        @foreach (var aircraft in Model)
-        {
-            <tr>
-                <td>@aircraft.Registration</td>
-                <td>@aircraft.Model</td>
-                <td>@aircraft.Manufacturer</td>
-                <td>@aircraft.ManufacturingYear</td>
-                <td>@aircraft.Age</td>
-            
-                <td>
-                    <a asp-controller="Aircraft"
-                       asp-action="Details"
-                       asp-route-id="@aircraft.Id"
-                       class="btn btn-outline-primary">
-                        View Details
-                    </a>
-                </td>
-            
-            </tr>
-        }
-        </tbody>
-    </table>
+    <div class="table-panel">
+
+        <div class="table-responsive">
+
+            <table class="table aircraft-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Aircraft</th>
+                        <th>Registration</th>
+                        <th>Manufacturer</th>
+                        <th>Year</th>
+                        <th>Age</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                @foreach (var aircraft in Model)
+                {
+                    <tr>
+
+                        <td>
+                            <div class="aircraft-cell">
+
+                                <img src="@(string.IsNullOrWhiteSpace(aircraft.ImageUrl)
+                                    ? "/images/aircraft-placeholder.svg"
+                                    : aircraft.ImageUrl)"
+                                     alt="@aircraft.Model"
+                                     class="aircraft-thumbnail"
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='/images/aircraft-placeholder.svg';" />
+
+                                <span class="aircraft-model">
+                                    @aircraft.Model
+                                </span>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="registration-label">
+                                @aircraft.Registration
+                            </span>
+                        </td>
+
+                        <td>@aircraft.Manufacturer</td>
+
+                        <td>@aircraft.ManufacturingYear</td>
+
+                        <td>@aircraft.Age years</td>
+
+                        <td>
+                            <a asp-controller="Aircraft"
+                               asp-action="Details"
+                               asp-route-id="@aircraft.Id"
+                               class="btn btn-outline-primary btn-sm">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 }

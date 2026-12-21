@@ -4,6 +4,7 @@ using CsvHelper;
 using CsvHelper.TypeConversion;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using MissingFieldException = System.MissingFieldException;
 
 namespace AeroFleetLens.Services;
 
@@ -45,6 +46,10 @@ public class AircraftImportService
 
         while (csv.Read())
         {
+            if (string.IsNullOrWhiteSpace(csv.Parser.RawRecord))
+            {
+                continue;
+            }
             totalRecords++;
 
             Aircraft aircraft;
@@ -61,6 +66,12 @@ public class AircraftImportService
                     $"Invalid data type at row {csv.Parser.Row}."
                 );
 
+                continue;
+            }
+            catch(MissingFieldException)
+            {
+                invalidRecords++;
+                Console.WriteLine($"Missing fields at row {csv.Parser.Row}.");
                 continue;
             }
 

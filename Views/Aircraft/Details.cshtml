@@ -1,27 +1,129 @@
 @model AeroFleetLens.Models.Aircraft
 
 @{
-    ViewData["Title"] = "Aircraft Details";
+    ViewData["Title"] = Model.Registration;
 }
 
-<h1>Aircraft Details</h1>
+<div class="page-header">
 
-<h2>@Model.Registration</h2>
+    <div class="page-eyebrow">
+        Fleet Management / Aircraft Details
+    </div>
 
-<img src="@Model.ImageUrl" alt="@Model.Model"
-     class="img-fluid rounded"
-     style="max-width: 500px;" />
+    <a asp-controller="Aircraft"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-3">
+        &larr; Back to Aircraft Explorer
+    </a>
 
-<p>Aircraft Model: @Model.Model</p>
-<p>Manufacturer: @Model.Manufacturer</p>
-<p>Manufacturing Year: @Model.ManufacturingYear</p>
-<p>Age: @Model.Age</p>
-<p>Serial Number: @Model.SerialNumber</p>
-<p>Delivery Date: @Model.DeliveryDate.ToString("yyyy-MM-dd")</p>
+    <h1>@Model.Registration</h1>
 
-<!-- Add a link back to Aircraft Explorer-->
-<a asp-controller="Aircraft"
-   asp-action="Index"
-   class="btn btn-secondary">
-    Back to Aircraft Explorer
-</a>
+    <p>@Model.Model | @Model.Manufacturer</p>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-12 col-lg-7">
+
+        <div class="detail-panel">
+
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl)
+                ? "/images/aircraft-placeholder.svg"
+                : Model.ImageUrl)"
+                 alt="@Model.Model"
+                 class="aircraft-detail-image"
+                 onerror="this.onerror=null;this.src='/images/aircraft-placeholder.svg';" />
+
+            <div class="p-4">
+
+                <h3>@Model.Model</h3>
+
+                <p class="text-muted mb-0">
+                    @Model.Manufacturer
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-lg-5">
+
+        <div class="detail-panel p-4">
+
+            <h4 class="mb-4">Aircraft Overview</h4>
+
+            <div class="row g-4">
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Registration
+                    </div>
+                    <div class="detail-value">
+                        @Model.Registration
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Serial Number
+                    </div>
+                    <div class="detail-value">
+                        @Model.SerialNumber
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Aircraft Model
+                    </div>
+                    <div class="detail-value">
+                        @Model.Model
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Manufacturer
+                    </div>
+                    <div class="detail-value">
+                        @Model.Manufacturer
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Manufacturing Year
+                    </div>
+                    <div class="detail-value">
+                        @Model.ManufacturingYear
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="detail-label">
+                        Aircraft Age
+                    </div>
+                    <div class="detail-value">
+                        @Model.Age years
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="detail-label">
+                        Delivery Date
+                    </div>
+                    <div class="detail-value">
+                        @Model.DeliveryDate.ToString("MMMM dd, yyyy")
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
