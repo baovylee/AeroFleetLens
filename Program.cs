@@ -4,12 +4,10 @@ using AeroFleetLens.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register services
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<AircraftImportService>();
 
-// Register database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")
@@ -18,7 +16,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
-// Initialize database and test CSV import
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider
@@ -35,21 +32,20 @@ using (var scope = app.Services.CreateScope())
         "aircraft.csv"
     );
 
-    var aircraftList = importService.ReadCsv(filePath);
-
-    Console.WriteLine($"Total parsed aircraft: {aircraftList.Count}");
-
-    foreach (var aircraft in aircraftList)
+    if (File.Exists(filePath))
     {
+        int importedCount = await importService.ImportAsync(filePath);
+
         Console.WriteLine(
-            $"{aircraft.Registration} - " +
-            $"{aircraft.Model} - " +
-            $"{aircraft.ManufacturingYear}"
+            $"Import completed. {importedCount} aircraft added."
         );
+    }
+    else
+    {
+        Console.WriteLine("Aircraft CSV file not found.");
     }
 }
 
-// Configure HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -57,6 +53,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.UseStaticFiles();
 
 app.UseRouting();

@@ -1,11 +1,21 @@
 using AeroFleetLens.Models;
+using AeroFleetLens.Data;
 using CsvHelper;
+using CsvHelper.TypeConversion;
+using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 
 namespace AeroFleetLens.Services;
 
 public class AircraftImportService
 {
+    private readonly ApplicationDbContext _context;
+
+    public AircraftImportService(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
     public List<Aircraft> ReadCsv(string filePath)
     {
         if (!File.Exists(filePath))
@@ -24,14 +34,36 @@ public class AircraftImportService
 
         csv.Context.RegisterClassMap<AircraftMap>();
 
-        List<Aircraft> aircraftList = csv
-            .GetRecords<Aircraft>()
-            .ToList();
-
         List<Aircraft> validAircraft = new List<Aircraft>();
 
-        foreach (Aircraft aircraft in aircraftList)
+        int totalRecords = 0;
+        int invalidRecords = 0;
+
+        csv.Read();
+        csv.ReadHeader();
+        csv.ValidateHeader<Aircraft>();
+
+        while (csv.Read())
         {
+            totalRecords++;
+
+            Aircraft aircraft;
+
+            try
+            {
+                aircraft = csv.GetRecord<Aircraft>();
+            }
+            catch (TypeConverterException)
+            {
+                invalidRecords++;
+
+                Console.WriteLine(
+                    $"Invalid data type at row {csv.Parser.Row}."
+                );
+
+                continue;
+            }
+
             CleanAircraft(aircraft);
 
             List<string> errors = ValidateAircraft(aircraft);
@@ -42,6 +74,8 @@ public class AircraftImportService
             }
             else
             {
+                invalidRecords++;
+
                 Console.WriteLine(
                     $"Invalid aircraft: {aircraft.Registration}"
                 );
@@ -53,13 +87,56 @@ public class AircraftImportService
             }
         }
 
-        Console.WriteLine($"Total records: {aircraftList.Count}");
+        Console.WriteLine($"Total records: {totalRecords}");
         Console.WriteLine($"Valid records: {validAircraft.Count}");
-        Console.WriteLine(
-            $"Invalid records: {aircraftList.Count - validAircraft.Count}"
-        );
+        Console.WriteLine($"Invalid records: {invalidRecords}");
 
         return validAircraft;
+    }
+
+    public async Task<int> ImportAsync(string filePath)
+    {
+        List<Aircraft> aircraftList = ReadCsv(filePath);
+
+        var existingRegistrations = await _context.Aircrafts
+            .Select(a => a.Registration)
+            .ToListAsync();
+
+        HashSet<string> registrations = new HashSet<string>(
+            existingRegistrations.Select(r => r.Trim()),
+            StringComparer.OrdinalIgnoreCase
+        );
+
+        List<Aircraft> newAircraft = new List<Aircraft>();
+
+        int duplicateCount = 0;
+
+        foreach (Aircraft aircraft in aircraftList)
+        {
+            if (!registrations.Add(aircraft.Registration))
+            {
+                duplicateCount++;
+
+                Console.WriteLine(
+                    $"Duplicate aircraft skipped: {aircraft.Registration}"
+                );
+
+                continue;
+            }
+
+            newAircraft.Add(aircraft);
+        }
+
+        if (newAircraft.Count > 0)
+        {
+            await _context.Aircrafts.AddRangeAsync(newAircraft);
+            await _context.SaveChangesAsync();
+        }
+
+        Console.WriteLine($"Duplicate records: {duplicateCount}");
+        Console.WriteLine($"Imported aircraft: {newAircraft.Count}");
+
+        return newAircraft.Count;
     }
 
     private static void CleanAircraft(Aircraft aircraft)
@@ -109,7 +186,9 @@ public class AircraftImportService
 
         if (aircraft.DeliveryDate.Year < aircraft.ManufacturingYear)
         {
-            errors.Add("Delivery date cannot be before manufacturing year.");
+            errors.Add(
+                "Delivery date cannot be before manufacturing year."
+            );
         }
 
         if (aircraft.DeliveryDate.Date > DateTime.Today)
