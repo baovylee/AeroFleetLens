@@ -29,6 +29,20 @@ public class AircraftImportService
             .GetRecords<Aircraft>()
             .ToList();
 
+        foreach (var aircraft in aircraftList)
+        {
+            CleanAircraft(aircraft);
+        }
+        
         return aircraftList;
+    }
+
+    private static void CleanAircraft(Aircraft aircraft)
+    {
+        aircraft.Registration = aircraft.Registration.Trim().ToUpperInvariant();
+        aircraft.Model = aircraft.Model.Trim();
+        aircraft.Manufacturer = aircraft.Manufacturer.Trim();
+        aircraft.SerialNumber = aircraft.SerialNumber.Trim();
+        aircraft.ImageUrl = aircraft.ImageUrl.Trim();
     }
 }
