@@ -28,5 +28,6 @@ public class Aircraft
     
     // add imageURL
     public string ImageUrl { get; set; } = string.Empty;
-
+    
+    public ICollection<StatusHistory> StatusHistories { get; set; } = new List<StatusHistory>();
 }

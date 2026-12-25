@@ -15,7 +15,7 @@ namespace AeroFleetLens.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("AeroFleetLens.Models.Aircraft", b =>
                 {
@@ -52,6 +52,50 @@ namespace AeroFleetLens.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Aircrafts");
+                });
+
+            modelBuilder.Entity("AeroFleetLens.Models.StatusHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AircraftId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AircraftId", "ChangedAt");
+
+                    b.ToTable("StatusHistories");
+                });
+
+            modelBuilder.Entity("AeroFleetLens.Models.StatusHistory", b =>
+                {
+                    b.HasOne("AeroFleetLens.Models.Aircraft", "Aircraft")
+                        .WithMany("StatusHistories")
+                        .HasForeignKey("AircraftId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Aircraft");
+                });
+
+            modelBuilder.Entity("AeroFleetLens.Models.Aircraft", b =>
+                {
+                    b.Navigation("StatusHistories");
                 });
 #pragma warning restore 612, 618
         }
