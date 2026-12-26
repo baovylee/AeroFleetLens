@@ -8,6 +8,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<AircraftImportService>();
 
+builder.Services.AddScoped<FleetStatusService>();
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")
@@ -44,6 +46,11 @@ using (var scope = app.Services.CreateScope())
     {
         Console.WriteLine("Aircraft CSV file not found.");
     }
+
+    var fleetStatusService = scope.ServiceProvider
+        .GetRequiredService<FleetStatusService>();
+
+    await fleetStatusService.InitializeStatusesAsync();
 }
 
 if (!app.Environment.IsDevelopment())
