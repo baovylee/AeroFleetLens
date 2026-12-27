@@ -310,3 +310,138 @@ body {
     height: 44px;
   }
 }
+
+/* Fleet Status Cards */
+.stat-card.fleet-card {
+  height: 100%;
+  border-left: 4px solid var(--status-color);
+}
+
+.available-card {
+  --status-color: #16a34a;
+}
+
+.inflight-card {
+  --status-color: #2563eb;
+}
+
+.maintenance-card {
+  --status-color: #d97706;
+}
+
+.parked-card {
+  --status-color: #64748b;
+}
+
+.fleet-card .stat-value {
+  color: var(--status-color);
+}
+
+/* Status Badges*/
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-available {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-inflight {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-maintenance {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-parked {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+/* Status Timeline*/
+.status-timeline {
+  position:relative;
+  margin-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 32px;
+  padding-bottom: 28px;
+  border-left: 2px solid #e2e8f0;
+}
+
+.timeline-item:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 5px;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.timeline-content {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.timeline-date {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-block: 8px;
+}
+
+.timeline-notes {
+  color: #334155;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Form Validation*/
+.field-validation-error {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.input-validation-error {
+  border-color: #dc2626;
+}
+
+/* Fleet Status Responsive Design*/
+@media (max-width: 768px) {
+  .fleet-card {
+    padding: 18px;
+  }
+  
+  .status-badge {
+    padding: 5px 9px;
+    font-size: 0.8rem;
+  }
+  
+  .timeline-item {
+    padding-left: 20px;
+  }
+  
+  .timeline-content {
+    padding: 12px;
+  }
+}

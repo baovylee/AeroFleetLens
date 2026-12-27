@@ -80,7 +80,7 @@ public class FleetStatusService
             MaintenanceCount = aircrafts.Count(a => a.CurrentStatus == AircraftStatus.Maintenance),
             ParkedCount = aircrafts.Count(a => a.CurrentStatus == AircraftStatus.Parked),
 
-            Aircraft = aircrafts
+            Aircrafts = aircrafts
         };
     }
 

@@ -67,11 +67,16 @@
                         </li>
 
                         <li class="nav-item">
-
-                            <span class="nav-link disabled">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString()
+                                               == "FleetStatus"
+                                                   ? "active"
+                                                   : "")"
+                               asp-controller="FleetStatus"
+                               asp-action="Index">
+                                
                                 Fleet Status
-                            </span>
-
+                                
+                            </a>
                         </li>
 
                         <li class="nav-item">

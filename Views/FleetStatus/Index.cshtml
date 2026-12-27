@@ -1,0 +1,173 @@
+@using AeroFleetLens.Models
+@model AeroFleetLens.ViewModels.FleetStatusViewModel
+
+@{
+    ViewData["Title"] = "Fleet Status";
+}
+
+<div class="page-header">
+    <div class="page-eyebrow">FLEET MANAGEMENT</div>
+    <h1>Fleet Status</h1>
+    <p class="text-muted">Monitor and manage simulated aircraft operational status.</p>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+        @TempData["SuccessMessage"]
+        
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            
+        </button>
+    </div>
+}
+
+<div class="alert alert-light border mb-4">
+    This page displays simulated operational data for demonstration purposes only.
+</div>
+
+<div class="row g-3 mb-4">
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card available-card">
+            <div class="stat-label">Available</div>
+            <div class="stat-value">
+                @Model.AvailableCount
+            </div>
+            <div class="text-muted">Ready for operation</div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card inflight-card">
+            <div class="stat-label">In Flight</div>
+            <div class="stat-value">
+                @Model.InFlightCount
+            </div>
+            <div class="text-muted">Currently operating</div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card maintenance-card">
+            <div class="stat-label">Maintenance</div>
+            <div class="stat-value">
+                @Model.MaintenanceCount
+            </div>
+            <div class="text-muted">Under maintenance</div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card parked-card">
+            <div class="stat-label">Parked</div>
+            <div class="stat-value">
+                @Model.ParkedCount
+            </div>
+            <div class="text-muted">Currently inactive</div>
+        </div>
+    </div>
+    
+</div>
+
+<div class="d-flex justify-content-between
+            align-items-center mb-3">
+    
+    <h4 class="mb-0">Fleet Overview</h4>
+    
+    <span class="text-muted">
+        @Model.TotalAircraft aircraft
+    </span>
+    
+</div>
+
+@if (Model.Aircrafts.Count == 0)
+{
+    <div class="empty-state">
+        <h5>No aircraft available</h5>
+        <p class="text-muted">
+            Import aircraft data to manage fleet status.
+        </p>
+    </div>
+}
+else
+{
+    <div class="table-panel">
+        <div class="table-responsive">
+            <table class="table aircraft-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Registration</th>
+                        <th>Aircraft Model</th>
+                        <th>Manufacturer</th>
+                        <th>Current Status</th>
+                        <th>Last Updated (UTC)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                
+                @foreach (var aircraft in Model.Aircrafts)
+                {
+                    var statusClass = aircraft.CurrentStatus switch
+                    {
+                        AircraftStatus.Available => "status-available",
+                        AircraftStatus.InFlight => "status-inflight",
+                        AircraftStatus.Maintenance => "status-maintenance",
+                        AircraftStatus.Parked => "status-parked",
+                        _ => "status-parked"
+                    };
+
+                    var statusLabel = aircraft.CurrentStatus == AircraftStatus.InFlight
+                        ? "In Flight"
+                        : aircraft.CurrentStatus.ToString();
+                    
+                    <tr>
+                        <td>
+                            <span class="registration-label">
+                                @aircraft.Registration
+                            </span>
+                        </td>
+                        
+                        <td>@aircraft.Model</td>
+                        
+                        <td>@aircraft.Manufacturer</td>
+                        
+                        <td>
+                            <span class="status-badge @statusClass">
+                                @statusLabel
+                            </span>
+                        </td>
+                        
+                        <td>
+                            @(aircraft.LastUpdated?
+                                .ToString("MMM dd, yyyy HH:mm") ?? "N/A")
+                        </td>
+                        
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Update"
+                                   asp-route-id="@aircraft.AircraftId"
+                                   class="btn btn-primary btn-sm">
+                                    Update
+                                </a>
+                                
+                                <a asp-action="History"
+                                   asp-route-id="@aircraft.AircraftId"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    History
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+    
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

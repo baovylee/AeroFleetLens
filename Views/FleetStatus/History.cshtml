@@ -1,0 +1,118 @@
+@using AeroFleetLens.Models
+@model AeroFleetLens.ViewModels.AircraftHistoryViewModel
+
+@{
+    ViewData["Title"] = "Update Status History";
+
+    var currentStatusLabel =
+        Model.CurrentStatus == AircraftStatus.InFlight
+            ? "In Flight"
+            : Model.CurrentStatus.ToString();
+
+    var currentStatusClass = Model.CurrentStatus switch
+    {
+        AircraftStatus.Available => "status-available",
+        AircraftStatus.InFlight => "status-inflight",
+        AircraftStatus.Maintenance => "status-maintenance",
+        AircraftStatus.Parked => "status-parked",
+        _ => "status-parked"
+    };
+}
+
+<div class="page-header">
+    <div class="eyebrow">FLEET MANAGEMENT</div>
+    <h1>Aircraft Status History</h1>
+    <p class="text-muted">View historical operational status changes.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="stat-label">Registration</div>
+            <h3 class="mt-2">@Model.Registration</h3>
+            <div class="text-muted">@Model.Model</div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="stat-label">Current Status</div>
+            <div class="mt-3">
+                <span class="status-badge @currentStatusClass">
+                    @currentStatusLabel
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="stat-label">History Records</div>
+            <div class="stat-value">
+                @Model.Histories.Count
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="detail-panel p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0">Status Timeline</h5>
+        
+        <span class="text-muted small">Newest first</span>
+    </div>
+    
+    @if (Model.Histories.Count == 0)
+    {
+        <div class="empty-state">
+            <h5>No status history found</h5>
+        </div>
+    }
+    else
+    {
+        <div class="status-timeline">
+            @for (int i = 0; i < Model.Histories.Count; i++)
+            {
+                var history = Model.Histories[i];
+                var statusClass = history.Status switch
+                {
+                    AircraftStatus.Available => "status-available",
+                    AircraftStatus.InFlight => "status-inflight",
+                    AircraftStatus.Maintenance => "status-maintenance",
+                    AircraftStatus.Parked => "status-parked",
+                    _ => "status-parked"
+                };
+
+                var statusLabel = history.Status == AircraftStatus.InFlight ? "In Flight" : history.Status.ToString();
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker @statusClass"></div>
+                    
+                    <div class="timeline-content">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="status-badge @statusClass">@statusLabel</span>
+                            
+                            @if (i == 0)
+                            {
+                                <span class="text-muted small">Current Status</span>
+                            }
+                        </div>
+                        
+                        <p class="timeline-notes mb-0">
+                            @(string.IsNullOrWhiteSpace(history.Notes) ? "No additional notes." : history.Notes)
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Fleet Status</a>
+    
+    <a asp-action="Update"
+       asp-route-id="@Model.AircraftId"
+       class="btn btn-primary">Update Status</a>
+</div>
+

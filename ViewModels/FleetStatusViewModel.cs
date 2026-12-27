@@ -9,7 +9,8 @@ public class FleetStatusViewModel
     public int MaintenanceCount {get; set;}
     public int ParkedCount {get; set;}
 
-    public List<AircraftStatusItemViewModel> Aircraft { get; set; } = new();
+    public List<AircraftStatusItemViewModel> Aircrafts { get; set; }
+        = new();
     
 }
 
