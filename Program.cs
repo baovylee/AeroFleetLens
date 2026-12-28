@@ -10,6 +10,8 @@ builder.Services.AddScoped<AircraftImportService>();
 
 builder.Services.AddScoped<FleetStatusService>();
 
+builder.Services.AddScoped<AnalyticsService>();
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")
