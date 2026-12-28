@@ -26,4 +26,20 @@ public class AnalyticsController : Controller
         var viewModel = await _analyticsService.GetDashboardAsync();
         return Json(viewModel);
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Trends(int days = 7)
+    {
+        if (!ModelState.IsValid || (days != 7 && days != 14 && days != 30))
+        {
+            return BadRequest(new
+            {
+                message = "Days must be 7, 14, or 30."
+            });
+        }
+
+        var viewModel = await _analyticsService.GetHistoricalTrendAsync(days);
+        
+        return Json(viewModel);
+    }
 }

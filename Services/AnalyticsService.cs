@@ -223,4 +223,126 @@ public class AnalyticsService
             },
         };
     }
+
+    public async Task<HistoricalTrendViewModel>
+        GetHistoricalTrendAsync(int days = 7)
+    {
+        if (days != 7 && days != 14 && days != 30)
+        {
+            throw new ArgumentException(
+                "Days must be 7, 14 or 30.",
+                nameof(days));
+        }
+        DateTime now = DateTime.UtcNow;
+        DateTime endDate = now.Date;
+        DateTime startDate = endDate.AddDays(-(days - 1));
+        
+        var histories = await _context.StatusHistories
+            .AsNoTracking()
+            .Where(h => h.ChangedAt <= now)
+            .OrderBy(h => h.ChangedAt)
+            .ThenBy(h => h.Id)
+            .ToListAsync();
+
+        var currentStatuses = new Dictionary<int, AircraftStatus>();
+
+        var dailyStatuses = new List<DailyStatusViewModel>();
+
+        int historyIndex = 0;
+
+        for (DateTime date = startDate;
+             date <= endDate;
+             date = date.AddDays(1))
+        {
+            DateTime nextDay = date.AddDays(1);
+
+            while (historyIndex < histories.Count &&
+                   histories[historyIndex].ChangedAt < nextDay)
+            {
+                var history = histories[historyIndex];
+                
+                currentStatuses[history.AircraftId] = history.Status;
+                
+                historyIndex++;
+            }
+            
+            int totalAircraft = currentStatuses.Count;
+
+            int availableCount = currentStatuses.Values.Count(s => s == AircraftStatus.Available);
+
+            int inFlightCount = currentStatuses.Values.Count(s => s == AircraftStatus.InFlight);
+            
+            int maintenanceCount = currentStatuses.Values
+                .Count(s => s == AircraftStatus.Maintenance);
+
+            int parkedCount = currentStatuses.Values.Count(s => s == AircraftStatus.Parked);
+            
+            dailyStatuses.Add(new DailyStatusViewModel
+            {
+                Date = date.ToString("yyyy-MM-dd"),
+                TotalAircraft = totalAircraft,
+                AvailableCount = availableCount,
+                InFlightCount = inFlightCount,
+                MaintenanceCount = maintenanceCount,
+                ParkedCount = parkedCount,
+                
+                AvailabilityRate = totalAircraft == 0 
+                    ? null : CalculatePercentage(
+                    availableCount, 
+                    totalAircraft),
+                
+                InFlightRate = totalAircraft == 0 
+                    ? null 
+                    : CalculatePercentage(
+                        inFlightCount, 
+                        totalAircraft),
+                
+                MaintenanceRate = totalAircraft == 0
+                    ? null
+                    : CalculatePercentage(
+                        maintenanceCount,
+                        totalAircraft),
+                
+                ParkedRate = totalAircraft == 0
+                    ? null
+                    : CalculatePercentage (
+                        parkedCount,
+                        totalAircraft),
+            });
+        }
+
+        var validDays = dailyStatuses
+            .Where(d => d.TotalAircraft > 0)
+            .ToList();
+
+        return new HistoricalTrendViewModel
+        {
+            Days = days,
+
+            StartDate = startDate.ToString("yyyy-MM-dd"),
+
+            EndDate = endDate.ToString("yyyy-MM-dd"),
+
+            DaysWithData = validDays.Count,
+
+            AverageAvailabilityRate = validDays.Count == 0
+                ? null
+                : Math.Round(validDays.Average(d => (double)d.AvailableCount / d.TotalAircraft * 100), 2),
+
+            AverageMaintenanceRate = validDays.Count == 0
+                ? null
+                : Math.Round(validDays.Average(d => (double)d.MaintenanceCount / d.TotalAircraft * 100), 2),
+
+            HighestAvailabilityRate = validDays.Count == 0
+                ? null
+                : validDays.Max(d => d.AvailabilityRate),
+
+            LowestAvailabilityRate = validDays.Count == 0
+                ? null
+                : validDays.Min(d => d.AvailabilityRate),
+
+            DailyStatuses = dailyStatuses
+        };
+    }
+    
 }
