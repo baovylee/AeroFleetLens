@@ -62,7 +62,7 @@ public class AnalyticsService
                 fleetStatus.TotalAircraft),
             
             ParkedRate = CalculatePercentage(
-                fleetStatus.InFlightCount,
+                fleetStatus.ParkedCount,
                 fleetStatus.TotalAircraft),
             
             ManufacturerDistribution = 

@@ -1,0 +1,275 @@
+@model AeroFleetLens.ViewModels.AnalyticsDashboardViewModel
+
+@{
+    ViewData["Title"] = "Operational Analytics";
+}
+
+<div class="page-header mb-4">
+    <div class="page-eyebrow">Fleet Intelligence</div>
+    
+    <h1>Operational Analytics</h1>
+    
+    <p class="text-muted">
+        Monitor fleet composition, availability and operational trends
+    </p>
+</div>
+
+<div class="alert alert-light border mb-4">
+    Analytics are based on simulated fleet data.
+    Historical snapshots use UTC.
+</div>
+
+<!-- KPI Summary Cards-->
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card analytics-kpi-card">
+            <div class="stat-label">Total Aircraft</div>
+            
+            <div class="stat-value">
+                @Model.TotalAircraft
+            </div>
+            
+            <div class="stat-description">
+                @Model.TotalManufacturers manufacturers
+                &middot; @Model.TotalModels models
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card analytics-kpi-card">
+            <div class="stat-label">Average Fleet Age</div>
+            
+            <div class="stat-value">
+                @Model.AverageFleetAge.ToString("F1")
+                <span class="analytics-unit">yrs</span>
+            </div>
+            
+            <div class="stat-description">
+                Range: @Model.YoungestAircraftAge
+                - @Model.OldestAircraftAge years
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card available-card">
+            <div class="stat-label">Availability Rate</div>
+            
+            <div class="stat-value">
+                @Model.AvailabilityRate.ToString("F2")%
+            </div>
+            
+            <div class="stat-description">
+                @Model.AvailableCount available aircraft
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card fleet-card maintenance-card">
+            <div class="stat-label">Maintenance Rate</div>
+            
+            <div class="stat-value">
+                @Model.MaintenanceRate.ToString("F2")%
+            </div>
+            
+            <div class="stat-description">
+                @Model.MaintenanceCount aircraft in maintenance
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Charts -->
+
+<div id="analyticsError"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="analytics-card">
+            <h5>Operational Status Distribution</h5>
+            <p class="analytics-description">
+                Current operational status of the fleet
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="statusChart"
+                        role="img"
+                        aria-label="Operational status distribution">
+                </canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="analytics-card">
+            <h5>Fleet Composition by Manufacturer</h5>
+            <p class="analytics-description">
+                Aircraft grouped by manufacturer.
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="manufacturerChart"
+                        role="img"
+                        aria-label="Aircraft by manufacturer">
+                </canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="analytics-card">
+            <h5>Fleet Composition by Model</h5>
+            <p class="analytics-description">
+                Distribution of aircraft models
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="modelChart"
+                        role="img"
+                        aria-label="Aircraft by model">
+                </canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="analytics-card">
+            <h5>Aircraft Age Distribution</h5>
+            <p class="analytics-description">
+                Aircraft grouped by manufacturing age.
+            </p>
+            
+            <div class="chart-container">
+                <canvas id="ageChart"
+                        role="img"
+                        aria-label="Aircraft age distribution">
+                </canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Historical Analytics -->
+<div class="analytics-card mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        
+        <div>
+            <h5>Historical Availability Trends</h5>
+            <p class="analytics-description mb-0">
+                Daily fleet status snapshots in UTC
+            </p>
+        </div>
+        
+        <div>
+            <label for="trendDays" class="visually-hidden">
+                Historical date range
+            </label>
+            
+            <select id="trendDays" class="form-select analytics-filter">
+                <option value="7" selected>Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="trend-stat-card">
+                <div class="trend-stat-label">
+                    Average Availability
+                </div>
+                
+                <div id="averageAvailability" class="trend-stat-value text-success">
+                    --
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-sm-6 col-xl-3">
+            <div class="trend-stat-card">
+                <div class="trend-stat-label">
+                    Average Maintenance
+                </div>
+                
+                <div id="averageMaintenance" class="trend-stat-value analytics-orange">
+                    --
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-sm-6 col-xl-3">
+            <div class="trend-stat-card">
+                <div class="trend-stat-label">
+                    Highest Availability
+                </div>
+                
+                <div id="highestAvailability" class="trend-stat-value">
+                    --
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-sm-6 col-xl-3">
+            <div class="trend-stat-card">
+                <div class="trend-stat-label">
+                    Lowest Availability
+                </div>
+                
+                <div id="lowestAvailability" class="trend-stat-value">
+                    --
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="trendLoading"
+         class="text-center py-4 d-none"
+         role="status">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-muted mt-2 mb-0">
+            Loading historical data...
+        </p>
+    </div>
+    
+    <div id="trendError"
+         class="alert alert-danger d-none"
+         role="alert">
+    </div>
+    
+    <div id="trendChartContainer"
+         class="chart-container trend-chart-container">
+        <canvas id="trendChart"
+                role="img"
+                aria-label="Historical availability and maintenance trends">
+        </canvas>
+    </div>
+    
+    <div id="trendCoverage"
+         class="analytics-description mt-3"
+         aria-live="polite">
+    </div>
+    
+    <div class="analytics-description mt-2">
+        Missing historical data is excluded from averages.
+        Today's snapshot reflects the current time.
+    </div>
+</div>
+
+@section Scripts {
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+    </script>
+    
+    <script src="~/js/analytics.js"
+            asp-append-version="true"
+            data-analytics-url="@Url.Action("Data", "Analytics")"
+            data-trends-url="@Url.Action("Trends","Analytics")">
+    </script>
+}

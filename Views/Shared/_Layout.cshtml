@@ -80,11 +80,12 @@
                         </li>
 
                         <li class="nav-item">
-
-                            <span class="nav-link disabled">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() 
+                                               == "Analytics" ? "active" : "")"
+                               asp-controller="Analytics"
+                               asp-action="Index">
                                 Analytics Dashboard
-                            </span>
-
+                            </a>
                         </li>
 
                     </ul>

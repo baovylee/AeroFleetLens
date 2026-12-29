@@ -445,3 +445,107 @@ body {
     padding: 12px;
   }
 }
+
+/* Operational Analytics Dashboard */
+
+.analytics-kpi-card {
+  border-left: 4px solid var(--primary);
+}
+
+.analytics-unit {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.analytics-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  height: 100%;
+  min-width: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.analytics-card h5 {
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.analytics-description {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.trend-chart-container {
+  height: 350px;
+}
+
+.analytics-filter {
+  min-width: 150px;
+  font-size: 0.9rem;
+  border-color: var(--border);
+}
+
+.trend-stat-card {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  height: 100%;
+}
+
+.trend-stat-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.trend-stat-value {
+  color: var(--navy);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.analytics-orange {
+  color: #d97706;
+}
+
+#trendCoverage {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Analytics Responsive Design*/
+@media (max-width: 768px) {
+  .analytics-card {
+    padding: 16px;
+  }
+  
+  .chart-container {
+    height: 260px;
+  }
+  
+  .trend-chart-container {
+    height: 280px;
+  }
+  
+  .trend-stat-value {
+    font-size: 1.4rem;
+  }
+  
+  .analytics-filter {
+    min-width: 130px;
+  }
+}
