@@ -118,6 +118,8 @@ public class AircraftImportService
             StringComparer.OrdinalIgnoreCase
         );
 
+        await UpdateImagesAsync(aircraftList);
+
         List<Aircraft> newAircraft = new List<Aircraft>();
 
         int duplicateCount = 0;
@@ -148,6 +150,29 @@ public class AircraftImportService
         Console.WriteLine($"Imported aircraft: {newAircraft.Count}");
 
         return newAircraft.Count;
+    }
+
+    // Existing aircraft are not re-imported, so copy new image paths to them
+    private async Task UpdateImagesAsync(List<Aircraft> aircraftList)
+    {
+        var existingAircraft = await _context.Aircrafts.ToListAsync();
+
+        foreach (Aircraft existing in existingAircraft)
+        {
+            Aircraft? imported = aircraftList.FirstOrDefault(a =>
+                a.Registration.Equals(
+                    existing.Registration.Trim(),
+                    StringComparison.OrdinalIgnoreCase
+                )
+            );
+
+            if (!string.IsNullOrWhiteSpace(imported?.ImageUrl))
+            {
+                existing.ImageUrl = imported.ImageUrl;
+            }
+        }
+
+        await _context.SaveChangesAsync();
     }
 
     private static void CleanAircraft(Aircraft aircraft)

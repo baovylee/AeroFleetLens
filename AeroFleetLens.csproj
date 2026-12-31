@@ -19,4 +19,9 @@
       <Content Include="Datasets\**" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
 
+    <!-- Standalone scripts, not part of the web app -->
+    <ItemGroup>
+      <Compile Remove="scripts\**" />
+    </ItemGroup>
+
 </Project>

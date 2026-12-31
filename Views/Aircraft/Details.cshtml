@@ -43,6 +43,17 @@
                     @Model.Manufacturer
                 </p>
 
+                @if (Model.ImageUrl.StartsWith("/images/aircraft/"))
+                {
+                    <p class="text-muted small mt-2 mb-0">
+                        @if (Model.ImageUrl.Contains("/model-"))
+                        {
+                            <span>Representative photo of the same model, not this aircraft.</span>
+                        }
+                        <a href="/photo-credits.html#@(System.IO.Path.GetFileNameWithoutExtension(Model.ImageUrl))">Photo credit</a>
+                    </p>
+                }
+
             </div>
 
         </div>

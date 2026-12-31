@@ -1,85 +1,85 @@
 Registration,Model,Manufacturer,ManufacturingYear,SerialNumber,DeliveryDate,ImageUrl
-C-FBJZ,CRJ-900,Bombardier,2005,15037,2011-01-25,
-C-FCJZ,CRJ-900,Bombardier,2005,15040,2011-01-26,
-C-FDJZ,CRJ-900,Bombardier,2005,15041,2011-01-26,
-C-FEIQ,Embraer 175,Embraer,2005,17000083,2021-06-14,
-C-FEIX,Embraer 175,Embraer,2005,17000085,2021-04-27,
-C-FEJB,Embraer 175,Embraer,2005,17000086,2021-04-28,
-C-FEJC,Embraer 175,Embraer,2005,17000089,2021-07-08,
-C-FEJD,Embraer 175,Embraer,2005,17000090,2021-05-20,
-C-FEJF,Embraer 175,Embraer,2005,17000091,2021-05-25,
-C-FEJL,Embraer 175,Embraer,2005,17000095,2021-06-01,
-C-FEJP,Embraer 175,Embraer,2005,17000096,2021-05-07,
-C-FEJY,Embraer 175,Embraer,2005,17000097,2021-04-30,
-C-FEKD,Embraer 175,Embraer,2005,17000101,2021-04-28,
-C-FEKH,Embraer 175,Embraer,2005,17000102,2021-04-29,
-C-FEKI,Embraer 175,Embraer,2005,17000103,2021-04-28,
-C-FEKJ,Embraer 175,Embraer,2005,17000109,2021-05-12,
-C-FEKS,Embraer 175,Embraer,2005,17000110,2021-04-28,
-C-FFYG,Embraer 175,Embraer,2005,17000116,2021-06-30,
-C-FJBO,Embraer 175,Embraer,2009,17000277,2021-06-01,
-C-FJFZ,CRJ-900,Bombardier,2020,15494,2020-12-09,
-C-FJGZ,CRJ-900,Bombardier,2020,15495,2021-02-19,
-C-FJJZ,CRJ-900,Bombardier,2005,15043,2011-01-26,
-C-FJQZ,CRJ-900,Bombardier,2021,15498,2021-04-01,
-C-FJZD,CRJ-900,Bombardier,2016,15420,2017-03-15,
-C-FJZL,CRJ-900,Bombardier,2016,15421,2017-03-15,
-C-FKJZ,CRJ-900,Bombardier,2005,15044,2011-01-25,
-C-FLJZ,CRJ-900,Bombardier,2005,15045,2011-01-26,
-C-FNJZ,CRJ-900,Bombardier,2005,15046,2011-01-26,
-C-FRQK,Embraer 175,Embraer,2006,17000126,2021-06-14,
-C-FRQM,Embraer 175,Embraer,2006,17000137,2021-06-28,
-C-FRQN,Embraer 175,Embraer,2006,17000147,2021-06-23,
-C-FRQP,Embraer 175,Embraer,2006,17000153,2021-06-28,
-C-FRQW,Embraer 175,Embraer,2006,17000154,2021-06-15,
-C-FTJZ,CRJ-900,Bombardier,2005,15047,2011-01-26,
-C-FUJA,Embraer 175,Embraer,2009,17000272,2021-05-27,
-C-FUJE,Embraer 175,Embraer,2009,17000291,2021-06-30,
-C-FUJZ,CRJ-900,Bombardier,2005,15048,2011-01-26,
-C-FXJC,Embraer 175,Embraer,2009,17000287,2021-06-02,
-C-FXJF,Embraer 175,Embraer,2010,17000309,2021-06-02,
-C-GBJZ,Dash 8-400,De Havilland Canada,2015,4503,2015-10-05,
-C-GCJZ,CRJ-900,Bombardier,2020,15493,2021-01-22,
-C-GDJZ,CRJ-900,Bombardier,2005,15049,2011-01-26,
-C-GFJZ,CRJ-900,Bombardier,2005,15050,2011-01-28,
-C-GGMI,Dash 8-400,De Havilland Canada,2012,4413,2012-08-28,
-C-GGMN,Dash 8-400,De Havilland Canada,2012,4405,2012-08-20,
-C-GGMQ,Dash 8-400,De Havilland Canada,2012,4403,2012-06-15,
-C-GGMU,Dash 8-400,De Havilland Canada,2011,4397,2012-01-24,
-C-GGMZ,Dash 8-400,De Havilland Canada,2012,4399,2012-03-06,
-C-GGND,Dash 8-400,De Havilland Canada,2011,4394,2012-01-19,
-C-GGNF,Dash 8-400,De Havilland Canada,2011,4393,2012-05-25,
-C-GGNW,Dash 8-400,De Havilland Canada,2011,4388,2012-01-18,
-C-GGNY,Dash 8-400,De Havilland Canada,2011,4386,2011-12-19,
-C-GGNZ,Dash 8-400,De Havilland Canada,2011,4384,2011-11-29,
-C-GGOF,Dash 8-400,De Havilland Canada,2011,4383,2011-11-04,
-C-GGOI,Dash 8-400,De Havilland Canada,2011,4381,2011-10-17,
-C-GIJZ,Dash 8-400,De Havilland Canada,2015,4509,2016-01-21,
-C-GJAZ,CRJ-900,Bombardier,2005,15036,2011-01-26,
-C-GJFZ,CRJ-900,Bombardier,2020,15488,2020-08-04,
-C-GJHZ,CRJ-900,Bombardier,2020,15486,2020-08-20,
-C-GJIZ,CRJ-900,Bombardier,2020,15487,2020-09-23,
-C-GJNZ,CRJ-900,Bombardier,2020,15489,2020-12-02,
-C-GJUZ,CRJ-900,Bombardier,2020,15492,2020-12-01,
-C-GJZA,Dash 8-400,De Havilland Canada,2016,4531,2016-10-17,
-C-GJZD,Dash 8-400,De Havilland Canada,2016,4533,2016-11-17,
-C-GJZF,Dash 8-400,De Havilland Canada,2008,4186,2016-06-08,
-C-GJZG,Dash 8-400,De Havilland Canada,2015,4507,2015-11-04,
-C-GJZH,Dash 8-400,De Havilland Canada,2007,4168,2016-05-11,
-C-GJZK,Dash 8-400,De Havilland Canada,2015,4499,2016-03-01,
-C-GJZN,Dash 8-400,De Havilland Canada,2011,4341,2016-03-18,
-C-GJZR,Dash 8-400,De Havilland Canada,2007,4182,2016-06-15,
-C-GJZS,CRJ-900,Bombardier,2016,15422,2017-03-15,
-C-GJZT,CRJ-900,Bombardier,2016,15423,2017-03-15,
-C-GJZV,CRJ-900,Bombardier,2016,15424,2017-03-15,
-C-GJZX,Dash 8-400,De Havilland Canada,2015,4508,2015-11-04,
-C-GJZY,Dash 8-400,De Havilland Canada,2016,4529,2016-09-06,
-C-GLJZ,CRJ-900,Bombardier,2005,15051,2011-01-26,
-C-GNJZ,CRJ-900,Bombardier,2005,15052,2011-01-26,
-C-GOJZ,CRJ-900,Bombardier,2005,15053,2011-01-26,
-C-GPJZ,CRJ-900,Bombardier,2005,15055,2011-01-26,
-C-GSJZ,Dash 8-400,De Havilland Canada,2015,4510,2016-01-08,
-C-GUJZ,Dash 8-400,De Havilland Canada,2015,4516,2016-03-17,
-C-GVJZ,Dash 8-400,De Havilland Canada,2016,4520,2016-06-01,
-C-GXJZ,Dash 8-400,De Havilland Canada,2016,4523,2016-06-16,
-C-GYJZ,Dash 8-400,De Havilland Canada,2016,4524,2016-07-20,
+C-FBJZ,CRJ-900,Bombardier,2005,15037,2011-01-25,/images/aircraft/C-FBJZ.jpg
+C-FCJZ,CRJ-900,Bombardier,2005,15040,2011-01-26,/images/aircraft/C-FCJZ.jpg
+C-FDJZ,CRJ-900,Bombardier,2005,15041,2011-01-26,/images/aircraft/C-FDJZ.jpg
+C-FEIQ,Embraer 175,Embraer,2005,17000083,2021-06-14,/images/aircraft/C-FEIQ.jpg
+C-FEIX,Embraer 175,Embraer,2005,17000085,2021-04-27,/images/aircraft/C-FEIX.jpg
+C-FEJB,Embraer 175,Embraer,2005,17000086,2021-04-28,/images/aircraft/C-FEJB.jpg
+C-FEJC,Embraer 175,Embraer,2005,17000089,2021-07-08,/images/aircraft/C-FEJC.jpg
+C-FEJD,Embraer 175,Embraer,2005,17000090,2021-05-20,/images/aircraft/C-FEJD.jpg
+C-FEJF,Embraer 175,Embraer,2005,17000091,2021-05-25,/images/aircraft/C-FEJF.jpg
+C-FEJL,Embraer 175,Embraer,2005,17000095,2021-06-01,/images/aircraft/model-embraer-175.jpg
+C-FEJP,Embraer 175,Embraer,2005,17000096,2021-05-07,/images/aircraft/C-FEJP.jpg
+C-FEJY,Embraer 175,Embraer,2005,17000097,2021-04-30,/images/aircraft/C-FEJY.jpg
+C-FEKD,Embraer 175,Embraer,2005,17000101,2021-04-28,/images/aircraft/C-FEKD.jpg
+C-FEKH,Embraer 175,Embraer,2005,17000102,2021-04-29,/images/aircraft/C-FEKH.jpg
+C-FEKI,Embraer 175,Embraer,2005,17000103,2021-04-28,/images/aircraft/C-FEKI.jpg
+C-FEKJ,Embraer 175,Embraer,2005,17000109,2021-05-12,/images/aircraft/C-FEKJ.jpg
+C-FEKS,Embraer 175,Embraer,2005,17000110,2021-04-28,/images/aircraft/C-FEKS.jpg
+C-FFYG,Embraer 175,Embraer,2005,17000116,2021-06-30,/images/aircraft/C-FFYG.jpg
+C-FJBO,Embraer 175,Embraer,2009,17000277,2021-06-01,/images/aircraft/C-FJBO.jpg
+C-FJFZ,CRJ-900,Bombardier,2020,15494,2020-12-09,/images/aircraft/model-crj-900.jpg
+C-FJGZ,CRJ-900,Bombardier,2020,15495,2021-02-19,/images/aircraft/C-FJGZ.jpg
+C-FJJZ,CRJ-900,Bombardier,2005,15043,2011-01-26,/images/aircraft/model-crj-900.jpg
+C-FJQZ,CRJ-900,Bombardier,2021,15498,2021-04-01,/images/aircraft/C-FJQZ.jpg
+C-FJZD,CRJ-900,Bombardier,2016,15420,2017-03-15,/images/aircraft/C-FJZD.jpg
+C-FJZL,CRJ-900,Bombardier,2016,15421,2017-03-15,/images/aircraft/C-FJZL.jpg
+C-FKJZ,CRJ-900,Bombardier,2005,15044,2011-01-25,/images/aircraft/C-FKJZ.jpg
+C-FLJZ,CRJ-900,Bombardier,2005,15045,2011-01-26,/images/aircraft/C-FLJZ.jpg
+C-FNJZ,CRJ-900,Bombardier,2005,15046,2011-01-26,/images/aircraft/C-FNJZ.jpg
+C-FRQK,Embraer 175,Embraer,2006,17000126,2021-06-14,/images/aircraft/C-FRQK.jpg
+C-FRQM,Embraer 175,Embraer,2006,17000137,2021-06-28,/images/aircraft/C-FRQM.jpg
+C-FRQN,Embraer 175,Embraer,2006,17000147,2021-06-23,/images/aircraft/C-FRQN.jpg
+C-FRQP,Embraer 175,Embraer,2006,17000153,2021-06-28,/images/aircraft/C-FRQP.jpg
+C-FRQW,Embraer 175,Embraer,2006,17000154,2021-06-15,/images/aircraft/C-FRQW.jpg
+C-FTJZ,CRJ-900,Bombardier,2005,15047,2011-01-26,/images/aircraft/model-crj-900.jpg
+C-FUJA,Embraer 175,Embraer,2009,17000272,2021-05-27,/images/aircraft/C-FUJA.jpg
+C-FUJE,Embraer 175,Embraer,2009,17000291,2021-06-30,/images/aircraft/C-FUJE.jpg
+C-FUJZ,CRJ-900,Bombardier,2005,15048,2011-01-26,/images/aircraft/C-FUJZ.jpg
+C-FXJC,Embraer 175,Embraer,2009,17000287,2021-06-02,/images/aircraft/C-FXJC.jpg
+C-FXJF,Embraer 175,Embraer,2010,17000309,2021-06-02,/images/aircraft/C-FXJF.jpg
+C-GBJZ,Dash 8-400,De Havilland Canada,2015,4503,2015-10-05,/images/aircraft/C-GBJZ.jpg
+C-GCJZ,CRJ-900,Bombardier,2020,15493,2021-01-22,/images/aircraft/model-crj-900.jpg
+C-GDJZ,CRJ-900,Bombardier,2005,15049,2011-01-26,/images/aircraft/C-GDJZ.jpg
+C-GFJZ,CRJ-900,Bombardier,2005,15050,2011-01-28,/images/aircraft/C-GFJZ.jpg
+C-GGMI,Dash 8-400,De Havilland Canada,2012,4413,2012-08-28,/images/aircraft/C-GGMI.jpg
+C-GGMN,Dash 8-400,De Havilland Canada,2012,4405,2012-08-20,/images/aircraft/model-dash-8-400.jpg
+C-GGMQ,Dash 8-400,De Havilland Canada,2012,4403,2012-06-15,/images/aircraft/C-GGMQ.jpg
+C-GGMU,Dash 8-400,De Havilland Canada,2011,4397,2012-01-24,/images/aircraft/C-GGMU.jpg
+C-GGMZ,Dash 8-400,De Havilland Canada,2012,4399,2012-03-06,/images/aircraft/C-GGMZ.jpg
+C-GGND,Dash 8-400,De Havilland Canada,2011,4394,2012-01-19,/images/aircraft/C-GGND.jpg
+C-GGNF,Dash 8-400,De Havilland Canada,2011,4393,2012-05-25,/images/aircraft/C-GGNF.jpg
+C-GGNW,Dash 8-400,De Havilland Canada,2011,4388,2012-01-18,/images/aircraft/C-GGNW.jpg
+C-GGNY,Dash 8-400,De Havilland Canada,2011,4386,2011-12-19,/images/aircraft/C-GGNY.jpg
+C-GGNZ,Dash 8-400,De Havilland Canada,2011,4384,2011-11-29,/images/aircraft/C-GGNZ.jpg
+C-GGOF,Dash 8-400,De Havilland Canada,2011,4383,2011-11-04,/images/aircraft/C-GGOF.jpg
+C-GGOI,Dash 8-400,De Havilland Canada,2011,4381,2011-10-17,/images/aircraft/C-GGOI.jpg
+C-GIJZ,Dash 8-400,De Havilland Canada,2015,4509,2016-01-21,/images/aircraft/C-GIJZ.jpg
+C-GJAZ,CRJ-900,Bombardier,2005,15036,2011-01-26,/images/aircraft/C-GJAZ.jpg
+C-GJFZ,CRJ-900,Bombardier,2020,15488,2020-08-04,/images/aircraft/model-crj-900.jpg
+C-GJHZ,CRJ-900,Bombardier,2020,15486,2020-08-20,/images/aircraft/C-GJHZ.jpg
+C-GJIZ,CRJ-900,Bombardier,2020,15487,2020-09-23,/images/aircraft/model-crj-900.jpg
+C-GJNZ,CRJ-900,Bombardier,2020,15489,2020-12-02,/images/aircraft/C-GJNZ.jpg
+C-GJUZ,CRJ-900,Bombardier,2020,15492,2020-12-01,/images/aircraft/model-crj-900.jpg
+C-GJZA,Dash 8-400,De Havilland Canada,2016,4531,2016-10-17,/images/aircraft/model-dash-8-400.jpg
+C-GJZD,Dash 8-400,De Havilland Canada,2016,4533,2016-11-17,/images/aircraft/model-dash-8-400.jpg
+C-GJZF,Dash 8-400,De Havilland Canada,2008,4186,2016-06-08,/images/aircraft/C-GJZF.jpg
+C-GJZG,Dash 8-400,De Havilland Canada,2015,4507,2015-11-04,/images/aircraft/model-dash-8-400.jpg
+C-GJZH,Dash 8-400,De Havilland Canada,2007,4168,2016-05-11,/images/aircraft/model-dash-8-400.jpg
+C-GJZK,Dash 8-400,De Havilland Canada,2015,4499,2016-03-01,/images/aircraft/C-GJZK.jpg
+C-GJZN,Dash 8-400,De Havilland Canada,2011,4341,2016-03-18,/images/aircraft/model-dash-8-400.jpg
+C-GJZR,Dash 8-400,De Havilland Canada,2007,4182,2016-06-15,/images/aircraft/C-GJZR.jpg
+C-GJZS,CRJ-900,Bombardier,2016,15422,2017-03-15,/images/aircraft/C-GJZS.jpg
+C-GJZT,CRJ-900,Bombardier,2016,15423,2017-03-15,/images/aircraft/model-crj-900.jpg
+C-GJZV,CRJ-900,Bombardier,2016,15424,2017-03-15,/images/aircraft/model-crj-900.jpg
+C-GJZX,Dash 8-400,De Havilland Canada,2015,4508,2015-11-04,/images/aircraft/C-GJZX.jpg
+C-GJZY,Dash 8-400,De Havilland Canada,2016,4529,2016-09-06,/images/aircraft/C-GJZY.jpg
+C-GLJZ,CRJ-900,Bombardier,2005,15051,2011-01-26,/images/aircraft/C-GLJZ.jpg
+C-GNJZ,CRJ-900,Bombardier,2005,15052,2011-01-26,/images/aircraft/C-GNJZ.jpg
+C-GOJZ,CRJ-900,Bombardier,2005,15053,2011-01-26,/images/aircraft/C-GOJZ.jpg
+C-GPJZ,CRJ-900,Bombardier,2005,15055,2011-01-26,/images/aircraft/C-GPJZ.jpg
+C-GSJZ,Dash 8-400,De Havilland Canada,2015,4510,2016-01-08,/images/aircraft/C-GSJZ.jpg
+C-GUJZ,Dash 8-400,De Havilland Canada,2015,4516,2016-03-17,/images/aircraft/C-GUJZ.jpg
+C-GVJZ,Dash 8-400,De Havilland Canada,2016,4520,2016-06-01,/images/aircraft/model-dash-8-400.jpg
+C-GXJZ,Dash 8-400,De Havilland Canada,2016,4523,2016-06-16,/images/aircraft/model-dash-8-400.jpg
+C-GYJZ,Dash 8-400,De Havilland Canada,2016,4524,2016-07-20,/images/aircraft/model-dash-8-400.jpg
