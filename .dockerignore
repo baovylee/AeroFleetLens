@@ -1,0 +1,32 @@
+# Build output
+**/bin/
+**/obj/
+
+# Local SQLite databases
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+
+# Secrets and local configuration
+**/.env
+**/.env.*
+**/*.user
+.mcp.json
+.claude/
+
+# Git, CI, IDE and OS files
+.git/
+.gitignore
+.github/
+.idea/
+.vs/
+.vscode/
+**/.DS_Store
+
+# Docker files and docs
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+compose*.yaml
+*.md

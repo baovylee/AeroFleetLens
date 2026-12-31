@@ -1,10 +1,12 @@
 namespace AeroFleetLens.Data;
 using AeroFleetLens.Models;
+using Microsoft.EntityFrameworkCore;
 
 public static class DbInitializer
 {
     public static void Initialize(ApplicationDbContext context)
     {
+        context.Database.Migrate();
         // check if the Aircraft table contains data
         if (context.Aircrafts.Any())
         {

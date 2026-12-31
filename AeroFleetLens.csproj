@@ -15,4 +15,8 @@
       <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.*" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Content Include="Datasets\**" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>
